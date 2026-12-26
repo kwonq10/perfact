@@ -959,7 +959,7 @@ test('launch 契約者には将来価格の注記が出る（金額は server �
   const { page } = setupPortal({ billing: billingBody() });
   const note = findById(planEl(page), 'planLaunchNote');
   assert.notEqual(note, null);
-  assert.match(collectText(note), /2027年に入って最初の更新日/);
+  assert.match(collectText(note), /2027年4月1日以降の最初の更新日/);
   assert.match(collectText(note), /¥500/);
 });
 

@@ -63,10 +63,10 @@ const ORIGIN = 'https://sukimacalendar.com';
 /** テスト用のダミー user_id。実際の users.id ではない。 */
 const USER_ID = '11111111-2222-3333-4444-555555555555';
 
-/** launch 期間内の固定時刻（LAUNCH_END_AT = 2027-01-01T00:00:00Z より前）。 */
+/** launch 期間内の固定時刻（LAUNCH_END_AT = 2027-03-31T15:00:00Z より前）。 */
 const NOW_LAUNCH = Date.parse('2026-09-09T00:00:00.000Z');
 /** launch 終了後の固定時刻。 */
-const NOW_STANDARD = Date.parse('2027-02-01T00:00:00.000Z');
+const NOW_STANDARD = Date.parse('2027-05-01T00:00:00.000Z');
 
 const CHECKOUT_URL = 'https://checkout.stripe.com/c/pay/cs_test_dummy';
 

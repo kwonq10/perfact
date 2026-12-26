@@ -49,11 +49,11 @@ const CUS_ID = 'cus_dummy_sched';
 const EVT_1 = 'evt_dummy_sched_1';
 const EVT_2 = 'evt_dummy_sched_2';
 
-/** 2026-12-10T01:00:00Z（launch 最終期間の開始） */
-const PERIOD_START = 1796864400;
-/** 2027-01-10T01:00:00Z（LAUNCH_END_AT より後の更新日） */
-const PERIOD_END = 1799542800;
-/** LAUNCH_END_AT（2026-12-31T15:00:00Z）の Unix 秒 */
+/** 2027-03-10T01:00:00Z（launch 最終期間の開始） */
+const PERIOD_START = 1804640400;
+/** 2027-04-10T01:00:00Z（LAUNCH_END_AT より後の更新日） */
+const PERIOD_END = 1807318800;
+/** LAUNCH_END_AT（2027-03-31T15:00:00Z）の Unix 秒 */
 const LAUNCH_END_SEC = LAUNCH_END_MS / 1000;
 /** fake が duration 1 month を置き換える長さ（fake 内部だけで使う） */
 const FAKE_MONTH = 31 * 86400;

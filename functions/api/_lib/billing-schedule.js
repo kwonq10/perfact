@@ -14,7 +14,7 @@
 //       from_subscription の後の update が失敗すると launch だけの schedule が残り、
 //       期間末に release されて launch 価格が続くため（部分失敗を修復できる形にする）。
 //     - **日付を計算しない。** 境界は Stripe の current_period_end をそのまま使い、
-//       次 phase は duration 1 month。「2027 年最初の更新日」を自前で作らない。
+//       次 phase は duration 1 month。「2027 年 4 月 1 日以降の最初の更新日」を自前で作らない。
 //     - **API の response を成功の根拠にしない。** mutation のたびに subscription /
 //       schedule を取り直し、desired phase が実在することを確かめる。
 //       同じ Idempotency-Key の再送は、release 済みの古い schedule の応答を

@@ -6,7 +6,7 @@
 //   このテストが守るもの:
 //     - 4 プランが並び、購入できるのは Web Pro だけであること
 //       （Extension Pro / All Pro は Coming Soon で購入ボタンを持たない）
-//     - 価格表示（¥300 税込 / 2027 年の更新から ¥500）が消えないこと
+//     - 価格表示（¥300 税込 / 2027 年 4 月以降の更新から ¥500）が消えないこと
 //     - **18 歳確認と規約同意の両方が無ければ購入を始められないこと**
 //     - **consent が 200 になるまで checkout を呼ばないこと**
 //     - **client が price / country / currency / user_id / terms_version を送らないこと**
@@ -232,14 +232,14 @@ test('Web Pro は ¥300 税込 / 月額で表示している', () => {
   assert.match(text, /月/);
 });
 
-test('2027 年の更新から ¥500 になることが書いてある', () => {
+test('2027 年 4 月以降の更新から ¥500 になることが書いてある', () => {
   assert.match(text, /¥500/);
-  assert.match(text, /2027/);
+  assert.match(text, /2027年4月1日以降の最初の更新日/);
   assert.match(text, /更新/);
 });
 
-test('launch 価格の対象が 2026 年 12 月 31 日までだと書いてある', () => {
-  assert.match(text, /2026年12月31日/);
+test('launch 価格の対象が 2027 年 3 月 31 日までだと書いてある', () => {
+  assert.match(text, /2027年3月31日/);
 });
 
 test('USD / ドル価格は表示しない', () => {
@@ -688,11 +688,11 @@ test('FAQ セクションがある', () => {
 });
 
 test('FAQ の価格が billing-config の launch 期限と矛盾しない', () => {
-  // LAUNCH_END_AT = 2026-12-31T15:00:00Z = 2027-01-01 00:00 JST
-  assert.match(faqText, /2026年12月31日/);
+  // LAUNCH_END_AT = 2027-03-31T15:00:00Z = 2027-04-01 00:00 JST
+  assert.match(faqText, /2027年3月31日/);
   assert.match(faqText, /¥300/);
   assert.match(faqText, /¥500/);
-  assert.match(faqText, /2027年/);
+  assert.match(faqText, /2027年4月1日以降/);
 });
 
 test('FAQ の価格表記が Terms と同じ税込表記になっている', () => {

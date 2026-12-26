@@ -167,61 +167,66 @@ test('今回有効な課金間隔は month のみ。year は無効で Price も�
 // =========================================================
 // 5. Launch 期限の境界（**JST 基準**）
 //
-//    規約と特商法表記の「2026 年 12 月 31 日まで」は、
-//    日本のみへ販売している以上 **JST の 12 月 31 日**を指す。
-//    境界は JST の年替わり = 2026-12-31T15:00:00.000Z。
+//    規約と特商法表記の「2027 年 3 月 31 日まで」は、
+//    日本のみへ販売している以上 **JST の 3 月 31 日**を指す。
+//    境界は JST の 4 月 1 日 0 時 = 2027-03-31T15:00:00.000Z。
 // =========================================================
 
 /** JST の壁時計を UTC の epoch ms へ直すヘルパー（テスト内の可読性のため）。 */
 function jst(iso) {
-  // '2026-12-31T23:59:59.999' を JST として解釈する
+  // '2027-03-31T23:59:59.999' を JST として解釈する
   return Date.parse(iso + '+09:00');
 }
 
-test('launch 終了時刻は JST の年替わり（2026-12-31T15:00:00.000Z）', () => {
-  assert.equal(LAUNCH_END_AT, '2026-12-31T15:00:00.000Z');
-  assert.equal(LAUNCH_END_MS, Date.parse('2026-12-31T15:00:00.000Z'));
-  // JST で表すと 2027-01-01 00:00:00 ちょうど
-  assert.equal(LAUNCH_END_MS, jst('2027-01-01T00:00:00.000'));
+test('launch 終了時刻は JST の 4 月 1 日 0 時（2027-03-31T15:00:00.000Z）', () => {
+  assert.equal(LAUNCH_END_AT, '2027-03-31T15:00:00.000Z');
+  assert.equal(LAUNCH_END_MS, Date.parse('2027-03-31T15:00:00.000Z'));
+  // JST で表すと 2027-04-01 00:00:00 ちょうど
+  assert.equal(LAUNCH_END_MS, jst('2027-04-01T00:00:00.000'));
 });
 
-test('JST 2026-12-31 23:59:59.999 までは launch（境界直前）', () => {
-  assert.equal(phaseAt(jst('2026-12-31T23:59:59.999')), 'launch');
-  assert.equal(phaseAt(jst('2026-12-31T23:59:59.000')), 'launch');
-  assert.equal(phaseAt(jst('2026-12-31T00:00:00.000')), 'launch');
+test('JST 2027-03-31 23:59:59.999 までは launch（境界直前）', () => {
+  assert.equal(phaseAt(jst('2027-03-31T23:59:59.999')), 'launch');
+  assert.equal(phaseAt(jst('2027-03-31T23:59:59.000')), 'launch');
+  assert.equal(phaseAt(jst('2027-03-31T00:00:00.000')), 'launch');
 });
 
-test('JST 2027-01-01 00:00:00.000 ちょうどから standard（境界は含まない）', () => {
-  assert.equal(phaseAt(jst('2027-01-01T00:00:00.000')), 'standard');
+test('JST 2027-04-01 00:00:00.000 ちょうどから standard（境界は含まない）', () => {
+  assert.equal(phaseAt(jst('2027-04-01T00:00:00.000')), 'standard');
 });
 
-test('JST 2027-01-01 00:00:00.001 以降は standard（境界直後）', () => {
-  assert.equal(phaseAt(jst('2027-01-01T00:00:00.001')), 'standard');
-  assert.equal(phaseAt(jst('2027-01-01T09:00:00.000')), 'standard');
+test('JST 2027-04-01 00:00:00.001 以降は standard（境界直後）', () => {
+  assert.equal(phaseAt(jst('2027-04-01T00:00:00.001')), 'standard');
+  assert.equal(phaseAt(jst('2027-04-01T09:00:00.000')), 'standard');
+});
+
+test('延長前の期限（JST 2027-01-01 0 時）を過ぎても launch のまま', () => {
+  assert.equal(phaseAt(jst('2027-01-01T00:00:00.000')), 'launch');
+  assert.equal(resolvePriceDefinition('web_pro', 'jpy', 'month', jst('2027-01-01T00:00:00.000')).phase, 'launch');
 });
 
 test('UTC 表記でも同じ境界になる（1 ミリ秒単位で固定）', () => {
-  assert.equal(phaseAt('2026-12-31T14:59:59.999Z'), 'launch');
-  assert.equal(phaseAt('2026-12-31T15:00:00.000Z'), 'standard');
-  assert.equal(phaseAt('2026-12-31T15:00:00.001Z'), 'standard');
+  assert.equal(phaseAt('2027-03-31T14:59:59.999Z'), 'launch');
+  assert.equal(phaseAt('2027-03-31T15:00:00.000Z'), 'standard');
+  assert.equal(phaseAt('2027-03-31T15:00:00.001Z'), 'standard');
 });
 
-test('旧 UTC 基準の 9 時間ぶんは standard になった（JST 元日は launch ではない）', () => {
-  // 以前は 2027-01-01T00:00:00Z が境界で、JST 元日の 0:00〜9:00 が launch だった。
-  // 規約の「12 月 31 日まで」と食い違うため修正した。
-  assert.equal(phaseAt('2026-12-31T20:00:00.000Z'), 'standard');  // JST 1/1 05:00
-  assert.equal(phaseAt('2027-01-01T00:00:00.000Z'), 'standard');
+test('旧 UTC 基準の 9 時間ぶんは standard になった（JST 4 月 1 日は launch ではない）', () => {
+  // 以前は UTC の 0 時が境界で、JST 0:00〜9:00 が launch だった。
+  // 規約の「3 月 31 日まで」と食い違うため修正した。
+  assert.equal(phaseAt('2027-03-31T20:00:00.000Z'), 'standard');  // JST 4/1 05:00
+  assert.equal(phaseAt('2027-04-01T00:00:00.000Z'), 'standard');
 });
 
 test('日付だけの文字列は UTC 解釈なので JST の朝 9 時に相当する', () => {
-  // '2026-12-31' は UTC 0 時 = JST 12/31 09:00 -> launch
-  assert.equal(phaseAt('2026-12-31'), 'launch');
-  // '2027-01-01' は UTC 0 時 = JST 1/1 09:00 -> standard
-  assert.equal(phaseAt('2027-01-01'), 'standard');
+  // '2027-03-31' は UTC 0 時 = JST 3/31 09:00 -> launch
+  assert.equal(phaseAt('2027-03-31'), 'launch');
+  // '2027-04-01' は UTC 0 時 = JST 4/1 09:00 -> standard
+  assert.equal(phaseAt('2027-04-01'), 'standard');
 });
 
 test('phaseAt は Date / number / ISO 文字列を同じに扱う', () => {
-  const iso = '2026-12-31T12:00:00.000Z';
+  const iso = '2027-03-31T12:00:00.000Z';
   assert.equal(phaseAt(iso), 'launch');
   assert.equal(phaseAt(new Date(iso)), 'launch');
   assert.equal(phaseAt(Date.parse(iso)), 'launch');
@@ -246,66 +251,66 @@ test('now 省略時はサーバー現在時刻を使う', () => {
 // 6. Price resolution
 // =========================================================
 
-test('web_pro / jpy / month / 2026-12-31 -> launch', () => {
-  const r = resolvePriceDefinition('web_pro', 'jpy', 'month', '2026-12-31');
+test('web_pro / jpy / month / 2027-03-31 -> launch', () => {
+  const r = resolvePriceDefinition('web_pro', 'jpy', 'month', '2027-03-31');
   assert.equal(r.ok, true);
   assert.equal(r.phase, 'launch');
   assert.equal(r.definition.price_id_env_key, 'STRIPE_PRICE_WEB_PRO_JPY_LAUNCH');
   assert.equal(r.definition.tax_behavior, 'inclusive');
 });
 
-test('web_pro / usd / month / 2026-12-31 -> launch', () => {
-  const r = resolvePriceDefinition('web_pro', 'usd', 'month', '2026-12-31');
+test('web_pro / usd / month / 2027-03-31 -> launch', () => {
+  const r = resolvePriceDefinition('web_pro', 'usd', 'month', '2027-03-31');
   assert.equal(r.ok, true);
   assert.equal(r.phase, 'launch');
   assert.equal(r.definition.price_id_env_key, 'STRIPE_PRICE_WEB_PRO_USD_LAUNCH');
   assert.equal(r.definition.tax_behavior, 'exclusive');
 });
 
-test('web_pro / jpy / month / 2027-01-01 -> standard', () => {
-  const r = resolvePriceDefinition('web_pro', 'jpy', 'month', '2027-01-01');
+test('web_pro / jpy / month / 2027-04-01 -> standard', () => {
+  const r = resolvePriceDefinition('web_pro', 'jpy', 'month', '2027-04-01');
   assert.equal(r.ok, true);
   assert.equal(r.phase, 'standard');
   assert.equal(r.definition.price_id_env_key, 'STRIPE_PRICE_WEB_PRO_JPY_STANDARD');
 });
 
-test('web_pro / usd / month / 2027-01-01 -> standard', () => {
-  const r = resolvePriceDefinition('web_pro', 'usd', 'month', '2027-01-01');
+test('web_pro / usd / month / 2027-04-01 -> standard', () => {
+  const r = resolvePriceDefinition('web_pro', 'usd', 'month', '2027-04-01');
   assert.equal(r.ok, true);
   assert.equal(r.phase, 'standard');
   assert.equal(r.definition.price_id_env_key, 'STRIPE_PRICE_WEB_PRO_USD_STANDARD');
 });
 
 test('extension_pro は販売不可', () => {
-  const r = resolvePriceDefinition('extension_pro', 'jpy', 'month', '2026-12-31');
+  const r = resolvePriceDefinition('extension_pro', 'jpy', 'month', '2027-03-31');
   assert.deepEqual(r, { ok: false, code: 'plan_not_purchasable' });
 });
 
 test('all_pro は販売不可', () => {
-  const r = resolvePriceDefinition('all_pro', 'usd', 'month', '2026-12-31');
+  const r = resolvePriceDefinition('all_pro', 'usd', 'month', '2027-03-31');
   assert.deepEqual(r, { ok: false, code: 'plan_not_purchasable' });
 });
 
 test('free は販売不可', () => {
-  const r = resolvePriceDefinition('free', 'jpy', 'month', '2026-12-31');
+  const r = resolvePriceDefinition('free', 'jpy', 'month', '2027-03-31');
   assert.deepEqual(r, { ok: false, code: 'plan_not_purchasable' });
 });
 
 test('未知の plan は unknown_plan', () => {
-  const r = resolvePriceDefinition('super_pro', 'jpy', 'month', '2026-12-31');
+  const r = resolvePriceDefinition('super_pro', 'jpy', 'month', '2027-03-31');
   assert.deepEqual(r, { ok: false, code: 'unknown_plan' });
 });
 
 test('unsupported currency は失敗する', () => {
   for (const currency of ['gbp', 'cad', 'aud', 'eur', 'JPY', '']) {
-    const r = resolvePriceDefinition('web_pro', currency, 'month', '2026-12-31');
+    const r = resolvePriceDefinition('web_pro', currency, 'month', '2027-03-31');
     assert.deepEqual(r, { ok: false, code: 'unsupported_currency' }, currency);
   }
 });
 
 test('unsupported interval は失敗する', () => {
   for (const interval of ['year', 'week', 'day', 'MONTH', '']) {
-    const r = resolvePriceDefinition('web_pro', 'jpy', interval, '2026-12-31');
+    const r = resolvePriceDefinition('web_pro', 'jpy', interval, '2027-03-31');
     assert.deepEqual(r, { ok: false, code: 'unsupported_interval' }, interval);
   }
 });
@@ -323,7 +328,7 @@ test('resolvePriceDefinition は phase も price_id も引数に取らない', (
   // 5 番目に phase らしき値を足しても結果は変わらない。
   const withExtra = resolvePriceDefinition('web_pro', 'jpy', 'month', '2027-06-01', 'launch');
   assert.equal(withExtra.ok, true);
-  assert.equal(withExtra.phase, 'standard', '2027 年は必ず standard');
+  assert.equal(withExtra.phase, 'standard', '期限後は必ず standard');
 });
 
 // =========================================================
@@ -570,7 +575,7 @@ test('版の最大長は DB の CHECK（1〜64）と同じ 64', () => {
 
 test('妥当な版: YYYY-MM-DD', () => {
   assert.equal(isValidTermsVersion('2026-12-01'), true);
-  assert.equal(isValidTermsVersion('2027-01-01'), true);
+  assert.equal(isValidTermsVersion('2027-04-01'), true);
 });
 
 test('妥当な版: YYYY-MM-DD-<連番>（同日に複数回出す場合）', () => {

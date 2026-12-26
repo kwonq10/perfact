@@ -487,7 +487,7 @@ test('published なので、両ページとも同じ版と最終更新日を表�
     assert.ok(enVisible.includes(EN_UPDATED), 'en の最終更新日: ' + EN_UPDATED);
     return;
   }
-  // 本文には「2026 年 12 月 31 日」「December 31, 2026」のような
+  // 本文には「2027 年 3 月 31 日」「March 31, 2027」のような
   // **契約条件としての日付**が正当に現れるため、日付の有無では判定しない。
   // 最終更新日の表示スロット（.updated）が無いことで判定する。
   for (const page of PAGES) {
@@ -544,8 +544,8 @@ test('日本語本文が 確定仕様と一致する（金額・期日・猶予�
   const t = subVisible;
   for (const fact of [
     '300 円', '500 円', '2.99', '4.99',
-    '2026 年 12 月 31 日',   // launch 適用期限
-    '2027 年',               // standard への移行
+    '2027 年 3 月 31 日',   // launch 適用期限
+    '2027 年 4 月 1 日以降',  // standard への移行
     '7 日',                  // past_due 猶予
     '週 3 回',               // free quota
     '月払いのみ', '無料お試し期間はありません',
@@ -628,9 +628,9 @@ const PARITY = [
   ['JPY standard',        '500 円',                     'JPY 500 per month (tax included)'],
   ['USD launch',          '2.99 米ドル',                 'USD 2.99 per month, plus applicable taxes'],
   ['USD standard',        '4.99 米ドル',                 'USD 4.99 per month, plus applicable taxes'],
-  ['launch 期限',          '2026 年 12 月 31 日',         'December 31, 2026'],
-  ['standard 移行',        '2027 年に入って最初',          'first renewal date in 2027'],
-  ['2027 新規・再契約',     '2027 年 1 月 1 日以降',        'January 1, 2027'],
+  ['launch 期限',          '2027 年 3 月 31 日',         'March 31, 2027'],
+  ['standard 移行',        '2027 年 4 月 1 日以降に最初',          'first renewal date on or after April 1, 2027'],
+  ['2027 新規・再契約',     '2027 年 4 月 1 日以降',        'started on or after April 1, 2027'],
   ['free quota',          '週 3 回',                    '3 searches per week'],
   ['繰越なし',             '繰り越すことはできません',       'do not carry over'],
   ['timezone 基準',        'タイムゾーンを基準',            'based on your own time zone'],
