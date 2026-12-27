@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>料金プラン｜スキマ</title>
-  <meta name="description" content="スキマの料金プラン。Web Pro は月額300円（税込）から。現在、有料プランは日本国内向けに提供しています。">
+  <meta name="description" content="スキマの料金プラン。Web Pro は2027年3月31日までのお申し込みで月額300円（税込）、以降のお申し込みは月額500円（税込）。現在、有料プランは日本国内向けに提供しています。">
   <meta name="theme-color" content="#071f4a">
   <link rel="apple-touch-icon" href="/icon-192.png">
 
@@ -290,7 +290,11 @@
     @media (max-width: 380px) {
       .card, .buy, .faq { padding: 18px 14px; }
     }
+    /* 開始価格の期限の前後で表示を切り替える（/assets/launch-price.js） */
+    html:not(.launch-ended) .after-launch,
+    html.launch-ended .until-launch { display: none; }
   </style>
+  <script src="/assets/launch-price.js"></script>
 </head>
 
 <body>
@@ -329,9 +333,11 @@
 
       <div class="card featured" data-plan="web_pro">
         <p class="plan-name">Web Pro</p>
-        <span class="badge badge-launch">ローンチ価格</span>
-        <p class="price">¥300<small>／月（税込）</small></p>
-        <p class="price-note">ローンチ価格の受付を2027年3月31日まで延長しました。2027年4月からの料金は下の表のとおりです（通常価格 ¥500／月・税込）。</p>
+        <span class="badge badge-launch until-launch">ローンチ価格</span>
+        <p class="price until-launch">¥300<small>／月（税込）</small></p>
+        <p class="price after-launch">¥500<small>／月（税込）</small></p>
+        <p class="price-note after-launch">2027年3月31日までにお申し込みの方の料金は、下の表のとおりです。</p>
+        <p class="price-note until-launch">ローンチ価格の受付を2027年3月31日まで延長しました。2027年4月からの料金は下の表のとおりです（通常価格 ¥500／月・税込）。</p>
         <table class="price-table">
           <caption>お申し込みの時期と月額料金（税込）</caption>
           <tbody>
@@ -383,11 +389,12 @@
 
       <div class="terms-summary">
         <ul>
-          <li>料金は<strong>¥300／月（税込）</strong>です（ローンチ価格）。</li>
+          <li class="until-launch">料金は<strong>¥300／月（税込）</strong>です（ローンチ価格）。</li>
+          <li class="after-launch">料金は<strong>¥500／月（税込）</strong>です。</li>
           <li><strong>月額</strong>のサブスクリプションで、<strong>毎月自動更新</strong>されます。</li>
           <li>解約は<strong>次回更新日の前まで</strong>にお手続きください。</li>
           <li>解約後も、<strong>お支払い済みの期間の末日まで</strong>ご利用いただけます。</li>
-          <li>2027年4月1日以降の最初の更新日から、通常価格の¥500／月（税込）になります。</li>
+          <li class="until-launch">2027年4月1日以降の最初の更新日から、通常価格の¥500／月（税込）になります。</li>
         </ul>
       </div>
 

@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>スキマ｜Googleカレンダーの空き時間を検索して、候補日時をコピー</title>
-  <meta name="description" content="Googleカレンダーから、必要な長さの空き時間を検索。見つかった候補日時をコピーして、メールやチャットへ。週3回まで無料。検索無制限の有料プランは月300円（税込）から。">
+  <meta name="description" content="Googleカレンダーから、必要な長さの空き時間を検索。見つかった候補日時をコピーして、メールやチャットへ。週3回まで無料。検索無制限の有料プランは、2027年3月31日までのお申し込みで月300円（税込）、以降は月500円（税込）。">
   <meta name="theme-color" content="#071f4a">
   <link rel="canonical" href="https://sukimacalendar.com/about/">
   <meta property="og:type" content="website">
@@ -464,7 +464,11 @@
       .sticky-cta, .btn-primary, .link-sub { transition: none; }
       .btn-primary:hover, .btn-primary:active { transform: none; }
     }
+    /* 開始価格の期限の前後で表示を切り替える（/assets/launch-price.js） */
+    html:not(.launch-ended) .after-launch,
+    html.launch-ended .until-launch { display: none; }
   </style>
+  <script src="/assets/launch-price.js"></script>
 </head>
 
 <body>
@@ -516,8 +520,8 @@
           <p class="hero-sub"><a class="link-quiet" href="#howto">使い方を見る</a></p>
         </div>
         <div class="hero-price">
-          <p class="price-line"><span class="hl">週3回まで無料<span class="sep">｜</span></span><span class="hl">有料プランは月300円から</span></p>
-          <p class="price-fine"><span class="hl">2027年3月31日までのお申し込みは月300円<span class="nowrap">（税込）。</span></span><span class="hl">2027年4月1日以降の最初の更新日から月500円<span class="nowrap">（税込）。</span></span></p>
+          <p class="price-line"><span class="hl">週3回まで無料<span class="sep">｜</span></span><span class="hl until-launch">有料プランは月300円から</span><span class="hl after-launch">有料プランは月500円（税込）</span></p>
+          <p class="price-fine until-launch"><span class="hl">2027年3月31日までのお申し込みは月300円<span class="nowrap">（税込）。</span></span><span class="hl">2027年4月1日以降の最初の更新日から月500円<span class="nowrap">（税込）。</span></span></p>
           <p class="price-more"><a class="nowrap" href="#pricing">料金の詳細</a></p>
         </div>
       </div>
@@ -673,7 +677,7 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="kicker">料金</span>
-          <h2 id="pricingTitle">まずは無料で。<span class="hl">検索無制限は月300円から。</span></h2>
+          <h2 id="pricingTitle">まずは無料で。<span class="hl until-launch">検索無制限は月300円から。</span><span class="hl after-launch">検索無制限は月500円。</span></h2>
         </div>
 
         <div class="plans">
@@ -692,7 +696,8 @@
 
           <div class="plan pro" data-reveal>
             <p class="plan-name">Web Pro</p>
-            <p class="plan-price">¥300<small>／月（税込）から</small></p>
+            <p class="plan-price until-launch">¥300<small>／月（税込）から</small></p>
+            <p class="plan-price after-launch">¥500<small>／月（税込）</small></p>
             <table class="price-table">
               <caption>お申し込みの時期と月額料金（税込）</caption>
               <tbody>
@@ -822,8 +827,8 @@
         <p class="lead"><span class="hl">週3回までは無料。</span><span class="hl">自分のGoogleカレンダーで、</span><span class="hl">空き時間を探してみてください。</span></p>
         <div class="hero-actions">
           <a class="btn-primary" href="/" data-cta="final">無料で空き時間を探す</a>
-          <p class="price-line"><span class="hl">週3回まで無料<span class="sep">｜</span></span><span class="hl">有料プランは月300円から</span></p>
-          <p class="price-fine"><span class="hl">2027年3月31日までのお申し込みは月300円（税込）。</span><span class="hl">2027年4月1日以降の最初の更新日から月500円（税込）。</span></p>
+          <p class="price-line"><span class="hl">週3回まで無料<span class="sep">｜</span></span><span class="hl until-launch">有料プランは月300円から</span><span class="hl after-launch">有料プランは月500円（税込）</span></p>
+          <p class="price-fine until-launch"><span class="hl">2027年3月31日までのお申し込みは月300円（税込）。</span><span class="hl">2027年4月1日以降の最初の更新日から月500円（税込）。</span></p>
         </div>
 
         <!-- 共通インストールCTA。中身は /assets/app-cta.js が差し替える（PC: QR / スマホ: インストールボタン） -->
